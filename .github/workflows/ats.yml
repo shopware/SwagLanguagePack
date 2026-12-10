@@ -1,0 +1,39 @@
+# Platform Acceptance Test Suite with the Language Pack installed.
+# PR: one smoke leg on the latest 6.7 release. Nightly: latest 6.7 and 6.6 releases, plus dev-trunk.
+name: ATS
+
+on:
+  pull_request:
+    branches:
+      - master
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'smoke = 1 leg · nightly = latest releases + dev-trunk · full = every PHP + update legs'
+        type: choice
+        options: [smoke, nightly, full]
+        default: nightly
+
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: ats-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ats:
+    uses: shopware/github-actions/.github/workflows/ats.yml@feat/extension-ats-workflow
+    secrets: inherit
+    with:
+      mode: ${{ inputs.mode }}
+      lines: |
+        [
+          { "minor": "6.7", "extensionRef": "",      "branches": ["master"], "tagPattern": "^5\\." },
+          { "minor": "6.6", "extensionRef": "6.6.x", "branches": ["6.6.x"],  "tagPattern": "^4\\." }
+        ]

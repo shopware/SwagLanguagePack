@@ -22,8 +22,9 @@ permissions:
   actions: read
   pull-requests: read
 
+# PR runs share a group so a new push cancels the old smoke; other runs never queue behind each other.
 concurrency:
-  group: ats-${{ github.ref }}
+  group: ats-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

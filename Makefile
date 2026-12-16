@@ -5,9 +5,7 @@ help:
 .PHONY: help
 
 init:  ## Initialize shopware, install language pack, dump the test database
-	cd src/Resources/app/administration \
-		&& npm i \
-		&& cd ../../../../../../../ \
+	cd ../../../ \
 		&& ./psh.phar init\
 		&& php bin/console plugin:install --activate -c SwagLanguagePack\
 		&& ./psh.phar init-test-databases\

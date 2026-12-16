@@ -7,6 +7,7 @@ on:
       - '**/*.ts'
       - '**/*.html'
       - '**/*.html.twig'
+      - .shopware-admin-baseline.json
       - .github/workflows/admin.yml
   push:
     paths:
@@ -15,6 +16,7 @@ on:
       - '**/*.ts'
       - '**/*.html'
       - '**/*.html.twig'
+      - .shopware-admin-baseline.json
     branches:
       - master
   workflow_dispatch:
@@ -36,11 +38,13 @@ jobs:
           install: true
           install-admin: true
 
+      # setup-extension activates the extension after var/plugins.json is written.
+      - name: Dump Bundles
+        id: bundle-dump
+        run: bin/console bundle:dump
+
       - name: Run Administration Jest Tests
-        run: |
-          # setup-extension activates the extension after var/plugins.json is written.
-          bin/console bundle:dump
-          composer admin:test-extensions -- --only="${EXTENSION_NAME}" -- --ci --coverage
+        run: composer admin:test-extensions -- --only="${EXTENSION_NAME}" -- --ci --coverage
         env:
           EXTENSION_NAME: ${{ github.event.repository.name }}
 
@@ -52,3 +56,10 @@ jobs:
           root_dir: ${{ github.workspace }}/custom/plugins/${{ github.event.repository.name }}
           working-directory: ${{ github.workspace }}/custom/plugins/${{ github.event.repository.name }}
           files: ./src/Resources/app/administration/coverage/cobertura-coverage.xml
+
+      # Runs last, so its findings do not keep the coverage from being uploaded.
+      - name: Run Administration Extension Check
+        if: ${{ !cancelled() && steps.bundle-dump.outcome == 'success' }}
+        run: composer admin:check-extensions -- --only="${EXTENSION_NAME}" --fail-on-skipped
+        env:
+          EXTENSION_NAME: ${{ github.event.repository.name }}

@@ -77,6 +77,11 @@
             "php ../../../src/Core/DevOps/StaticAnalyze/phpstan-bootstrap.php",
             "../../../vendor/bin/phpstan analyze -v"
         ],
+        "unit:admin": "composer --working-dir=../../.. admin:test-extensions -- --only=SwagLanguagePack --",
+        "unit:admin:watch": [
+            "Composer\\Config::disableProcessTimeout",
+            "composer --working-dir=../../.. admin:test-extensions -- --only=SwagLanguagePack -- --watch"
+        ],
         "ecs": "../../../vendor/bin/php-cs-fixer fix src --dry-run",
         "ecs-fix": "../../../vendor/bin/php-cs-fixer fix"
     }

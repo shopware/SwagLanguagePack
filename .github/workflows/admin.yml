@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '**/*.js'
+      - '**/*.mjs'
       - '**/*.ts'
       - '**/*.html'
       - '**/*.html.twig'
@@ -10,6 +11,7 @@ on:
   push:
     paths:
       - '**/*.js'
+      - '**/*.mjs'
       - '**/*.ts'
       - '**/*.html'
       - '**/*.html.twig'
@@ -19,12 +21,34 @@ on:
   schedule:
     - cron: '0 3 * * *'
 
+permissions:
+  contents: read
+
 jobs:
   unit:
-    uses: shopware/github-actions/.github/workflows/admin-jest.yml@main
-    with:
-      extensionName: ${{ github.event.repository.name }}
-      shopwareVersion: trunk
-      uploadCoverage: true
-    secrets:
-      codecovToken: ${{ secrets.CODECOV_TOKEN }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Extension
+        uses: shopware/github-actions/setup-extension@main
+        with:
+          extensionName: ${{ github.event.repository.name }}
+          shopwareVersion: trunk
+          install: true
+          install-admin: true
+
+      - name: Run Administration Jest Tests
+        run: |
+          # setup-extension activates the extension after var/plugins.json is written.
+          bin/console bundle:dump
+          composer admin:test-extensions -- --only="${EXTENSION_NAME}" -- --ci --coverage
+        env:
+          EXTENSION_NAME: ${{ github.event.repository.name }}
+
+      - name: Upload Coverage
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        with:
+          root_dir: ${{ github.workspace }}/custom/plugins/${{ github.event.repository.name }}
+          working-directory: ${{ github.workspace }}/custom/plugins/${{ github.event.repository.name }}
+          files: ./src/Resources/app/administration/coverage/cobertura-coverage.xml

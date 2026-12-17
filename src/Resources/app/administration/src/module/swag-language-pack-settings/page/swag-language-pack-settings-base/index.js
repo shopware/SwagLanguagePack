@@ -38,7 +38,7 @@ Component.register('swag-language-pack-settings-base', {
 
             return this.$t(`swag-language-pack.settings.card.${this.settingsType}.description`, {
                 userInterfaceLanguageLink,
-            }, 0);
+            });
         },
     },
 });

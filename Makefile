@@ -13,12 +13,12 @@ init:  ## Initialize shopware, install language pack, dump the test database
 		&& ./psh.phar administration:init
 .PHONY: init
 
-administration-fix: ## Run eslint on the administration files
-	../../../vendor/shopware/platform/src/Administration/Resources/app/administration/node_modules/.bin/eslint --ignore-path .eslintignore --config ../../../vendor/shopware/platform/src/Administration/Resources/app/administration/.eslintrc.js --ext .js,.vue --fix src/Resources/app/administration
+administration-fix: ## Check the administration files and apply ESLint autofixes, warnings included
+	composer lint:admin -- --fix
 .PHONY: administration-fix
 
-administration-lint: ## Run eslint on the administration files
-	../../../vendor/shopware/platform/src/Administration/Resources/app/administration/node_modules/.bin/eslint --ignore-path .eslintignore --config ../../../vendor/shopware/platform/src/Administration/Resources/app/administration/.eslintrc.js --ext .js,.vue src/Resources/app/administration
+administration-lint: ## Run ESLint and vue-tsc on the administration files
+	composer lint:admin
 .PHONY: administration-lint
 
 eslint: administration-lint ## Synonym to 'administration-lint'

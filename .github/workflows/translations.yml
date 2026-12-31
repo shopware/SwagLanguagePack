@@ -40,7 +40,7 @@ jobs:
           identity: translations
 
       - name: Clone Extension
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: custom/plugins/${{ github.event.repository.name }}
           token: ${{ steps.octo-sts.outputs.token }}

@@ -1,0 +1,99 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:cc7534d1-1db8-45a6-a56c-7c722f367347",
+  "version": 1,
+  "dependencies": [
+    {
+      "ref": "app:swag/language-pack@5.86.0",
+      "dependsOn": [
+        "pkg:composer/shopware/administration",
+        "pkg:composer/shopware/core",
+        "pkg:composer/shopware/storefront"
+      ]
+    }
+  ],
+  "metadata": {
+    "timestamp": "2027-01-01T06:28:50Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "group": "shopware",
+          "name": "shopware-cli",
+          "version": "0.23.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "app:swag/language-pack@5.86.0",
+      "group": "swag",
+      "name": "language-pack",
+      "version": "5.86.0",
+      "description": "Language pack for Shopware 6",
+      "purl": "pkg:composer/swag/language-pack@5.86.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    "manufacturer": {
+      "name": "Shopware",
+      "url": [
+        "https://store.shopware.com/en/shopware-ag.html",
+        "https://store.shopware.com/shopware-ag.html"
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/shopware/administration",
+      "group": "shopware",
+      "name": "administration",
+      "purl": "pkg:composer/shopware/administration",
+      "versionRange": "vers:composer/>=6.7.0|<7.0.0",
+      "isExternal": true,
+      "properties": [
+        {
+          "name": "shopware-cli:composer:constraint",
+          "value": "~6.7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/shopware/core",
+      "group": "shopware",
+      "name": "core",
+      "purl": "pkg:composer/shopware/core",
+      "versionRange": "vers:composer/>=6.7.0|<7.0.0",
+      "isExternal": true,
+      "properties": [
+        {
+          "name": "shopware-cli:composer:constraint",
+          "value": "~6.7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/shopware/storefront",
+      "group": "shopware",
+      "name": "storefront",
+      "purl": "pkg:composer/shopware/storefront",
+      "versionRange": "vers:composer/>=6.7.0|<7.0.0",
+      "isExternal": true,
+      "properties": [
+        {
+          "name": "shopware-cli:composer:constraint",
+          "value": "~6.7"
+        }
+      ]
+    }
+  ]
+}
